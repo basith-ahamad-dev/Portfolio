@@ -20,7 +20,8 @@ export function About() {
   const [lead, ...rest] = ABOUT.paragraphs;
 
   return (
-    <Section id="about" labelledBy="about-title">
+    // Extra bottom padding on wide screens so the badge, which hangs below the portrait, clears the next section.
+    <Section id="about" labelledBy="about-title" innerClassName="lg:pb-24">
       <SectionHeading id="about-title" index="01" badge={ABOUT.eyebrow} title={ABOUT.title} accent="DIGITAL SOLUTIONS" size="sm" />
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
