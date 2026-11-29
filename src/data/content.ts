@@ -38,7 +38,7 @@ export const SITE = {
   links: {
     website: "https://techtitude-labs.vercel.app/",
     github: "https://github.com/BASHITH144",
-    linkedin: "https://www.linkedin.com/in/basith-ahamad",
+    linkedin: "https://www.linkedin.com/in/basith-ahamad-872195413",
     email: "mailto:bashithahamed79@gmail.com",
     phone: "tel:+94762657472",
     developer: "https://basithahamad.vercel.app/",
@@ -486,7 +486,7 @@ export const EXPERIENCE = {
       points: [
         "Building and maintaining responsive websites and landing pages for marketing campaigns.",
         "Improving site performance, SEO, and mobile responsiveness across client and company web properties.",
-        "Automating marketing and lead-handling workflows with n8n, webhooks, and third-party integrations.",
+        "Developing WordPress websites for tree service, landscaping, fencing, nursery, and tool rental businesses.",
       ],
     },
     {
@@ -499,6 +499,7 @@ export const EXPERIENCE = {
         "Developed responsive WordPress websites using Elementor and custom solutions.",
         "Built Laravel-based POS, inventory, and business management systems for enterprise clients.",
         "Automated business workflows using n8n, WhatsApp API, and webhooks.",
+        "Managed the company's social media, creating and uploading posters and AI-generated videos.",
       ],
     },
     {
