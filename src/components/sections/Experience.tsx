@@ -38,7 +38,11 @@ export function Experience() {
                       {job.role}
                     </h3>
                     <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-brand-fg">
-                      {job.company} <span className="text-muted">· {job.type}</span>
+                      {job.company}{" "}
+                      <span className="mt-1 block text-muted sm:mt-0 sm:inline">
+                        <span className="hidden sm:inline">· </span>
+                        {job.type}
+                      </span>
                     </p>
                   </div>
                   <Dots filled={i + 1} total={total} className="mt-2 w-16 shrink-0" segmentClassName="h-2.5" />

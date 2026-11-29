@@ -62,7 +62,7 @@ export function Projects() {
               aria-selected={on}
               onClick={() => setActive(f.id)}
               className={cn(
-                "flex items-center gap-2 border px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200",
+                "flex w-full items-center justify-between gap-2 border px-4 py-2 text-left font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200 sm:w-auto sm:justify-start",
                 on ? "border-fg bg-fg text-ink" : "border-dashed border-line-strong text-muted hover:text-fg",
                 f.count === 0 && !on && "opacity-50",
               )}
@@ -75,7 +75,7 @@ export function Projects() {
       </div>
 
       {items.length > 0 && selected ? (
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
           {/* Index: every project as a numbered row */}
           <ol aria-label="Projects" className="border-t border-line-strong lg:sticky lg:top-24">
             {items.map((p, i) => {
@@ -100,7 +100,7 @@ export function Projects() {
                     />
                     <span className="font-mono text-xs tabular-nums tracking-widest">{String(i + 1).padStart(2, "0")}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-display text-xl leading-tight tracking-wide sm:text-2xl">{shortTitle(p.title)}</span>
+                      <span className="block font-display text-xl leading-tight tracking-wide sm:text-2xl lg:truncate">{shortTitle(p.title)}</span>
                       <span className="mt-0.5 block truncate font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                         {p.status.split(" · ")[1] ?? p.status}
                       </span>

@@ -94,7 +94,9 @@ export function ProjectDetail({ project, index, total, stacked = false }: Props)
           <div
             className={cn(
               "overflow-y-auto overscroll-contain bg-ink",
-              stacked ? "h-[min(48svh,400px)]" : "h-[min(70svh,560px)]",
+              stacked
+                ? "max-h-[min(48svh,400px)] lg:h-[min(48svh,400px)]"
+                : "max-h-[min(70svh,560px)] lg:h-[min(70svh,560px)]",
             )}
             tabIndex={0}
             role="region"
@@ -112,7 +114,13 @@ export function ProjectDetail({ project, index, total, stacked = false }: Props)
               className="block h-auto w-full"
             />
           </div>
-          <figcaption className="border-t border-line-strong px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+          {/* Short screenshots fit the frame on small screens, so there is nothing to scroll there. */}
+          <figcaption
+            className={cn(
+              "border-t border-line-strong px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted",
+              height <= width * 1.2 && "hidden lg:block",
+            )}
+          >
             Scroll inside the frame to see the full page
           </figcaption>
         </figure>

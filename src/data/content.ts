@@ -348,9 +348,9 @@ export const PROJECTS: readonly Project[] = [
     summary:
       "Multi-tenant SaaS for tile showrooms: customers preview floor and wall tiles in a 3D or 2D room visualizer and get instant PDF quotes, while showrooms and a super-admin manage tiles, subscriptions and payments.",
     tags: ["SaaS", "3D Visualizer", "Dashboard", "Subscriptions"],
-    image: "/images/projects/tile-studio-plus-3d-visualizer.webp",
+    image: "/images/projects/tile-studio-plus-admin-dashboard.webp",
     width: 1920,
-    height: 955,
+    height: 2156,
     liveUrl: "https://tilestudioplus.echilion.com/login",
     repoUrl: null,
     status: "2026 · SaaS Platform",
@@ -362,10 +362,10 @@ export const PROJECTS: readonly Project[] = [
       "Super-admin dashboard for revenue, subscriptions and tenants",
     ],
     gallery: [
+      { label: "Admin dashboard", src: "/images/projects/tile-studio-plus-admin-dashboard.webp", width: 1920, height: 2156 },
       { label: "3D visualizer", src: "/images/projects/tile-studio-plus-3d-visualizer.webp", width: 1920, height: 955 },
       { label: "2D visualizer", src: "/images/projects/tile-studio-plus-2d-visualizer.webp", width: 1920, height: 872 },
       { label: "Showroom dashboard", src: "/images/projects/tile-studio-plus-showroom-dashboard.webp", width: 1920, height: 995 },
-      { label: "Admin dashboard", src: "/images/projects/tile-studio-plus-admin-dashboard.webp", width: 1920, height: 2156 },
       { label: "Login", src: "/images/projects/tile-studio-plus-login.webp", width: 1920, height: 868 },
     ],
   },
