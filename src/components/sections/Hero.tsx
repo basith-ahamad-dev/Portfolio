@@ -1,5 +1,5 @@
 import { HelixRibbonHero, type HelixProject } from "@/components/ui/HelixRibbonHero";
-import { PROJECTS, SITE } from "@/data/content";
+import { SITE } from "@/data/content";
 import { WORDPRESS_SITES } from "@/data/wordpressSites";
 
 /** The six sites in the hero's closing grid, in order. */
@@ -32,7 +32,7 @@ export function Hero() {
       portrait="/images/portrait.webp"
       portraitAlt={`Portrait of ${SITE.name}`}
       projects={RIBBON}
-      count={`( ${PROJECTS.length + WORDPRESS_SITES.length} projects )`}
+      count="( Selected work )"
       bio={`${SITE.name} is a software engineer and AI builder creating web platforms, AI systems and automation from Sri Lanka.`}
       // the preloader covers the page for about this long
       introDelay={2.2}

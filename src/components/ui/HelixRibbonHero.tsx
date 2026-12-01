@@ -122,7 +122,8 @@ const CSS = [
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
-  ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
+  // cards fly in by transform only, scaling about their top centre
+  ".hrh-card{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 0}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#1c1c1c}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
   ".hrh-cap{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
@@ -238,7 +239,9 @@ export function HelixRibbonHero({
       const dy = (L.pitch * (L.dTheta / S)) / (Math.PI * 2);
       const skew = (Math.atan2(dy, sw) * 180) / Math.PI;
       // two faces per slice, both readable: the back one is turned round and
-      // shows the mirror segment, so the ribbon never shows reversed text
+      // shows the mirror segment, so the ribbon never shows reversed text. The
+      // back one is also shaded, by a second background layer: painted once,
+      // where a per-frame filter on every slice made the scroll stutter.
       for (let k = 0; k < slices.length; k++) {
         const back = k % 2;
         const i = Math.floor(k / (2 * S));
@@ -249,8 +252,10 @@ export function HelixRibbonHero({
         // 1px of overlap each side hides the anti-aliasing hairline at every seam
         el.style.width = px(sw + 2);
         el.style.height = px(L.ch);
-        el.style.backgroundSize = px(sw * S) + " " + px(L.ch);
-        el.style.backgroundPosition = px(1 - (back ? S - 1 - j : j) * sw) + " 0px";
+        const size = px(sw * S) + " " + px(L.ch);
+        const pos = px(1 - (back ? S - 1 - j : j) * sw) + " 0px";
+        el.style.backgroundSize = back ? "100% 100%," + size : size;
+        el.style.backgroundPosition = back ? "0px 0px," + pos : pos;
         el.style.transform =
           "rotateY(" + ((a * 180) / Math.PI).toFixed(3) + "deg) translate3d(" + px(-sw / 2 - 1) + "," + px(y - L.ch / 2 + dy / 2) + "," + px(L.R) + ") skewY(" + (-skew).toFixed(3) + "deg)" + (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "");
       }
@@ -316,14 +321,13 @@ export function HelixRibbonHero({
         img.style.height = px(L.th);
         c.style.width = px(L.tw);
       });
-      draw(true);
+      draw();
     };
 
     // ---- per frame ----
     let cur = 0;
     let goal = 0;
-    const shade = new Float32Array(slices.length).fill(-1);
-    const draw = (force?: boolean) => {
+    const draw = () => {
       const p = cur;
       const { W, H } = L;
       if (!W) return;
@@ -366,18 +370,6 @@ export function HelixRibbonHero({
         group.style.transform =
           "translate3d(" + px(-W * 0.04) + "," + px(rise - centre) + "," + px(-L.R) + ") rotateZ(" + HELIX.tiltZ + "deg) rotateX(" + HELIX.tiltX + "deg)";
         screw.style.transform = "rotateY(" + ((phi * 180) / Math.PI).toFixed(3) + "deg) translateY(" + px(screwY) + ")";
-        for (let k = 0; k < slices.length; k++) {
-          const i = Math.floor(k / (2 * S));
-          const j = Math.floor(k / 2) % S;
-          const a = i * L.dTheta + (j + 0.5) * (L.dTheta / S) + phi;
-          const c = k % 2 ? -Math.cos(a) : Math.cos(a);
-          if (c < -0.05) continue;
-          const b = 0.66 + 0.34 * Math.max(0, c);
-          if (force || Math.abs(b - shade[k]) > 0.015) {
-            shade[k] = b;
-            slices[k].style.filter = "brightness(" + b.toFixed(3) + ")";
-          }
-        }
       }
 
       // grid
@@ -394,13 +386,10 @@ export function HelixRibbonHero({
           el.style.opacity = "0";
           continue;
         }
-        const img = el.firstElementChild as HTMLElement;
         const cap = el.lastElementChild as HTMLElement;
         if (calm) {
           el.style.opacity = String(t);
           el.style.transform = "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")";
-          img.style.width = px(L.tw);
-          img.style.height = px(L.th);
           cap.style.opacity = "1";
           continue;
         }
@@ -423,12 +412,10 @@ export function HelixRibbonHero({
         else fromY = -h * 1.05;
         const x = sx + (fromX - sx) * k;
         const y = sy + (fromY - sy) * k;
-        img.style.width = px(w);
-        img.style.height = px(h);
-        el.style.width = px(w);
         el.style.opacity = String(Math.min(1, t * 3));
-        img.style.filter = k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : "";
-        el.style.transform = "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg)";
+        // x is the left edge at the grown size; the card scales about its centre
+        el.style.transform =
+          "translate(" + px(x + (w - L.tw) / 2) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg) scale(" + grow.toFixed(4) + ")";
         cap.style.opacity = String(seg(t, 0.8, 1));
       }
     };
@@ -446,12 +433,15 @@ export function HelixRibbonHero({
       const dt = Math.min(64, now - last);
       last = now;
       goal = target();
+      const prev = cur;
       if (reduced) cur = goal;
       else {
-        cur += (goal - cur) * (1 - Math.exp(-dt / 110));
+        // just enough easing to smooth wheel steps without trailing the scroll
+        cur += (goal - cur) * (1 - Math.exp(-dt / 60));
         if (Math.abs(goal - cur) < 0.00005) cur = goal;
       }
-      draw();
+      // nothing to redraw while the page is still (a resize redraws via layout)
+      if (cur !== prev) draw();
       raf = visible ? requestAnimationFrame(tick) : 0;
     };
     // the loop sleeps while the scene is off screen
@@ -467,7 +457,14 @@ export function HelixRibbonHero({
     ro.observe(stage);
     layout();
     cur = target();
-    draw(true);
+    draw();
+    // decode the ribbon's images up front; left to the first scroll, they
+    // arrive while the ribbon is already moving and make it hitch
+    projects.slice(0, 12).forEach((pr) => {
+      const im = new Image();
+      im.src = pr.src;
+      im.decode().catch(() => undefined);
+    });
     root.setAttribute("data-ready", "true");
     raf = requestAnimationFrame(tick);
     return () => {
@@ -525,7 +522,12 @@ export function HelixRibbonHero({
               <div ref={screwRef} className="hrh-screw">
                 {ribbon.flatMap((pr, i) =>
                   Array.from({ length: HELIX.slices * 2 }, (_, j) => (
-                    <div key={i + "-" + j} className="hrh-slice" style={{ backgroundImage: "url(" + JSON.stringify(pr.src) + ")" }} />
+                    <div
+                      key={i + "-" + j}
+                      className="hrh-slice"
+                      // odd slices are the back faces: a flat shade over the image
+                      style={{ backgroundImage: (j % 2 ? "linear-gradient(rgb(0 0 0/.3),rgb(0 0 0/.3))," : "") + "url(" + JSON.stringify(pr.src) + ")" }}
+                    />
                   )),
                 )}
               </div>
