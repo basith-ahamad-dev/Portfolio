@@ -26,7 +26,7 @@ export const SITE = {
     "Gampaha",
     "Sri Lanka",
   ],
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://basithahamad.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://basith-ahamad.vercel.app",
   location: "Gampaha, Sri Lanka",
   mapUrl: "https://maps.google.com/?q=Gampaha,Sri%20Lanka",
   email: "bashithahamed79@gmail.com",
@@ -37,11 +37,11 @@ export const SITE = {
   year: 2026,
   links: {
     website: "https://techtitude-labs.vercel.app/",
-    github: "https://github.com/BASHITH144",
+    github: "https://github.com/basith-ahamad-dev",
     linkedin: "https://www.linkedin.com/in/basith-ahamad-872195413",
     email: "mailto:bashithahamed79@gmail.com",
     phone: "tel:+94762657472",
-    developer: "https://basithahamad.vercel.app/",
+    developer: "https://basith-ahamad.vercel.app/",
   },
 } as const;
 
@@ -381,7 +381,7 @@ export const PROJECTS: readonly Project[] = [
     width: 1600,
     height: 5119,
     liveUrl: "https://valdore-estates.vercel.app/",
-    repoUrl: "https://github.com/BASHITH144",
+    repoUrl: null,
     status: "2026 · Web Platform",
     highlights: [
       "Browse and explore real estate property listings",
@@ -401,7 +401,7 @@ export const PROJECTS: readonly Project[] = [
     width: 1600,
     height: 6261,
     liveUrl: "https://maazadvertising.vercel.app/",
-    repoUrl: "https://github.com/BASHITH144",
+    repoUrl: null,
     status: "2026 · Client Web App",
     highlights: [
       "Services and portfolio sections for a marketing agency",
@@ -421,7 +421,7 @@ export const PROJECTS: readonly Project[] = [
     width: 1600,
     height: 7515,
     liveUrl: null,
-    repoUrl: "https://github.com/BASHITH144",
+    repoUrl: "https://github.com/basith-ahamad-dev/HERIT-EDGE",
     status: "Final-Year Project · E‑Commerce",
     highlights: [
       "Multi-vendor e-commerce with Admin, Customer and Seller panels",
@@ -441,7 +441,7 @@ export const PROJECTS: readonly Project[] = [
     width: 1600,
     height: 4188,
     liveUrl: null,
-    repoUrl: null,
+    repoUrl: "https://github.com/basith-ahamad-dev/SATHTHAR-FEEDS-BILLING-SYSTEM-",
     status: "Group Project · Automation",
     highlights: [
       "Billing and invoicing for a pet / feed shop",
@@ -461,7 +461,7 @@ export const PROJECTS: readonly Project[] = [
     width: 1600,
     height: 4556,
     liveUrl: null,
-    repoUrl: "https://github.com/BASHITH144",
+    repoUrl: "https://github.com/basith-ahamad-dev/DetectX-Plant_Disease_Detection-",
     status: "Individual Project · AI/ML",
     highlights: [
       "Detects plant diseases from leaf images",

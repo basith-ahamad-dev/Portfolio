@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { CursorGlow } from "@/components/ui/CursorGlow";
+import DrawingCursor from "@/components/ui/DrawingCursor";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Preloader } from "@/components/ui/Preloader";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader />
           <ScrollProgress />
           <CursorGlow />
+          <DrawingCursor fullScreen />
           <Navbar />
           {children}
           <Footer />

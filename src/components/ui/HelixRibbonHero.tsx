@@ -38,8 +38,8 @@ export interface HelixRibbonHeroProps {
   portraitAlt: string;
   /** Up to twelve ride the ribbon; the first six fill the closing grid. */
   projects: readonly HelixProject[];
-  /** Small label beside the headline. */
-  count: string;
+  /** Small block beside the headline; under it where there is no room. */
+  count: React.ReactNode;
   bio: string;
   scrollHint?: string;
   /** Field colour. */
@@ -114,13 +114,15 @@ const CSS = [
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) calc(var(--hrh-delay) + .32s) both}",
   ".hrh-port img{width:100%;height:100%;object-fit:cover;object-position:50% 0}",
-  ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out calc(var(--hrh-delay) + .55s) both}",
+  ".hrh-root[data-ready=true] .hrh-fade{animation:hrh-fade .7s ease-out calc(var(--hrh-delay) + .2s) both}",
+  // the label beside the name does not wait for the rest: it is in as soon as the preloader lifts
+  ".hrh-root[data-ready=true] .hrh-count .hrh-fade{animation-delay:var(--hrh-delay);animation-duration:.3s}",
   // a fade behind the site navbar: passing cards dim out, with no hard edge once the navbar hides
   ".hrh-top{position:absolute;left:0;right:0;top:0;z-index:6;height:4rem;background:linear-gradient(var(--hrh-bg) 25%,transparent)}",
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
   ".hrh-bio{margin:0;max-width:24em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
-  ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
+  ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.2}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   // cards fly in by transform only, scaling about their top centre
   ".hrh-card{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 0}",
@@ -295,11 +297,15 @@ export function HelixRibbonHero({
       port.style.height = px(capH / s);
       port.dataset.x = String((left + (w1 / 100 + gap) * f) / s);
       port.dataset.y = String(topY / s);
-      // the count sits on the second line's baseline, left of it (under it on phones)
+      // the count sits on the second line's baseline, left of it; under it on
+      // phones and wherever the gap beside the name is too narrow to read in
+      const room = o2 * f - g;
+      const below = mobile || room < 200;
+      countEl.style.maxWidth = px(below ? Math.min(320, W - 2 * g) : Math.min(320, room));
       const ch = countEl.offsetHeight;
       const baseline2 = topY + capH * 2 + lg * f;
       countEl.style.left = px(W / 2 + left);
-      countEl.style.top = px(H / 2 + baseline2 + (mobile ? 22 : -ch));
+      countEl.style.top = px(H / 2 + baseline2 + (below ? 22 : -ch));
 
       // grid
       const cols = mobile ? 2 : 3;
