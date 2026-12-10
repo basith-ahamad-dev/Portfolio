@@ -171,7 +171,7 @@ export function ArcReel({ cards, topOffset = 72, gapAngle = 16, stiffness = 0.2,
           <div className="ac-arch" />
           <div className="ac-pivot">
             {cards.map((c, i) => (
-              <div key={c.label} className="ac-card" ref={(el) => { cardEls.current[i] = el; }}>
+              <div key={c.label} className={"ac-card" + (i === focused ? " ac-on" : "")} ref={(el) => { cardEls.current[i] = el; }}>
                 {c.href ? (
                   <a
                     className="ac-card-inner ac-link"
@@ -219,7 +219,8 @@ const CSS = `
 .ac-card-inner{position:absolute;inset:0;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;background-size:cover;background-position:top center;background-color:var(--color-surface);
   transform:translateY(0);transition:transform .4s ease,box-shadow .4s ease}
 .ac-link{display:block;cursor:pointer}
-.ac-card:hover .ac-card-inner{transform:translateY(-40px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+/* only the front card responds; it rises a little, staying clear of the number above it */
+.ac-card.ac-on:hover .ac-card-inner{transform:translateY(-12px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .ac-label{position:absolute;top:clamp(6px,calc(100% - 640px),7%);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:20;text-align:center;transition:opacity .8s ease;pointer-events:none}
 .ac-num{font-family:var(--font-display);font-size:56px;color:var(--color-fg);letter-spacing:-1px;line-height:1}
 .ac-name{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--color-muted);text-transform:uppercase;letter-spacing:.3em;white-space:nowrap}

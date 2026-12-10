@@ -10,4 +10,6 @@ export const WORDPRESS_SITES = [
   { name: "Prime Landscapers", url: "https://magenta-ibis-439456.hostingersite.com/", image: "/images/projects/wp-prime-landscapers.webp" },
   { name: "Boston NY Tree Service", url: "https://bostonnytreeservice.com/", image: "/images/projects/wp-boston-ny-tree-service.webp" },
   { name: "Amera", url: "https://amera.lk/", image: "/images/projects/wp-amera.webp" },
+  { name: "Doormen Realty", url: "https://doormenrealty.com/", image: "/images/projects/wp-doormenrealty.webp" },
+  { name: "Freightways PNG", url: "https://freightwayspng.com/", image: "/images/projects/wp-freightways-png.webp" },
 ] as const;
